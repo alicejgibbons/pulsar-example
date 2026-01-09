@@ -137,7 +137,6 @@ kubectl apply -f k8s/pulsar-component.yaml
 ### 6. Deploy Publisher Application
 ```bash
 # Deploy publisher
-cd ..
 kubectl apply -f k8s/publisher-deploy.yaml
 
 # Wait for publisher to be ready

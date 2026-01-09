@@ -21,8 +21,8 @@ spec:
     value: "http://mock-oauth2.pulsar-test.svc.cluster.local:8080/default/token"
   - name: oauth2ClientID
     value: "pulsar-client"
-  - name: oauth2ClientSecret
-    value: "pulsar-secret"
+  - name: oauth2ClientSecretPath
+    value: "/snp/resources/credentials.json"
   - name: oauth2Audiences
     value: "pulsar"
   - name: oauth2Scopes

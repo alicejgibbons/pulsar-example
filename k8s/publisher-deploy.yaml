@@ -16,8 +16,17 @@ spec:
         dapr.io/enabled: "true"
         dapr.io/app-id: "publisher"
         dapr.io/log-level: "debug"
+        dapr.io/volume-mounts: "credentials-volume:/snp/resources"
     spec:
+      volumes:
+      - name: credentials-volume
+        configMap:
+          name: pulsar-credentials
       containers:
       - name: publisher
         image: us-central1-docker.pkg.dev/strong-harbor-338418/elia-sb-debug-mirel/pulsar-bug:latest
         imagePullPolicy: Always
+        volumeMounts:
+        - name: credentials-volume
+          mountPath: /snp/resources
+          readOnly: true
